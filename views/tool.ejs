@@ -1,0 +1,85 @@
+<%- include('layout', { body: `
+<div class="max-w-3xl mx-auto">
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4"><%= toolName %></h1>
+        <p class="text-lg text-gray-600">Fast, secure, and easy to use.</p>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 md:p-12">
+        <div id="errorBox" class="hidden mb-6 p-4 bg-red-50 text-red-700 rounded-xl border border-red-200">
+            <span id="errorMessage"></span>
+        </div>
+
+        <!-- Step 1: Upload -->
+        <div id="step1" class="flex flex-col items-center">
+            <div id="dropZone" class="w-full border-4 border-dashed border-emerald-100 rounded-3xl p-16 flex flex-col items-center justify-center bg-emerald-50/50 hover:bg-emerald-50 transition-colors cursor-pointer">
+                <i class="fas fa-cloud-upload-alt text-6xl text-emerald-500 mb-6"></i>
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Choose file</h3>
+                <p class="text-gray-500">or drop file here</p>
+                <input type="file" id="fileInput" class="hidden" accept=".pdf,image/*,.txt,.md,.docx,.xlsx,.pptx" />
+            </div>
+            
+            <div id="filePreview" class="hidden mt-8 w-full flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-200">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-file-pdf text-emerald-600 text-xl"></i>
+                    <span id="fileName" class="font-medium text-gray-700 truncate max-w-[200px] sm:max-w-xs"></span>
+                </div>
+                <button id="processBtn" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold transition-colors shadow-md">
+                    Process
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Processing -->
+        <div id="step2" class="hidden flex-col items-center justify-center py-16">
+            <i class="fas fa-spinner fa-spin text-6xl text-emerald-500 mb-6"></i>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Processing your file...</h3>
+            <p class="text-gray-500">This might take a few moments depending on file size.</p>
+        </div>
+
+        <!-- Step 3: Email -->
+        <div id="step3" class="hidden flex-col items-center justify-center py-8">
+            <i class="fas fa-check-circle text-6xl text-emerald-500 mb-6"></i>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">File Processed Successfully!</h3>
+            <p class="text-gray-500 mb-8 text-center max-w-md">
+                Enter your email to receive the file, or download it directly.
+            </p>
+            
+            <form id="emailForm" class="w-full max-w-md flex flex-col gap-4">
+                <div class="relative">
+                    <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="email" id="emailInput" placeholder="Enter your email address" class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" required />
+                </div>
+                <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-lg transition-colors shadow-lg">
+                    Send to Email & Download
+                </button>
+            </form>
+        </div>
+
+        <!-- Step 4: Done -->
+        <div id="step4" class="hidden flex-col items-center justify-center py-12">
+            <div class="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mb-6">
+                <i class="fas fa-download text-4xl text-emerald-600"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Your file is ready!</h3>
+            <p class="text-gray-500 mb-8 text-center">
+                We've sent a copy to <strong id="sentEmail"></strong>.
+            </p>
+            
+            <a id="downloadLink" href="#" download class="px-8 py-4 bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-bold text-lg transition-colors shadow-lg flex items-center gap-2">
+                <i class="fas fa-download"></i> Download File Now
+            </a>
+            
+            <button onclick="location.reload()" class="mt-6 text-emerald-600 hover:text-emerald-700 font-medium">
+                Process another file
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    "use strict";
+    window.toolId = "<%= toolId %>";
+</script>
+<script src="/js/tool.js"></script>
+` }) %>

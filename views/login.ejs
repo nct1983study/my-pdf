@@ -1,0 +1,42 @@
+<%- include('layout', { body: `
+<div class="min-h-[70vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-3xl shadow-xl border border-gray-100">
+        <div>
+            <div class="mx-auto h-16 w-16 bg-emerald-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-sign-in-alt text-3xl text-emerald-600"></i>
+            </div>
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                Sign in to your account
+            </h2>
+            <p class="mt-2 text-center text-sm text-gray-600">
+                Or continue as a guest (no login required for tools)
+            </p>
+        </div>
+        
+        <form id="loginForm" class="mt-8 space-y-6">
+            <div id="errorBox" class="hidden p-4 bg-red-50 text-red-700 rounded-xl border border-red-200 text-sm">
+                <span id="errorMessage"></span>
+            </div>
+            
+            <div class="rounded-md shadow-sm space-y-4">
+                <div class="relative">
+                    <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input id="email" name="email" type="email" required class="appearance-none rounded-xl relative block w-full px-12 py-4 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:z-10 sm:text-sm transition-all" placeholder="Email address" />
+                </div>
+                <div class="relative">
+                    <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input id="password" name="password" type="password" required class="appearance-none rounded-xl relative block w-full px-12 py-4 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:z-10 sm:text-sm transition-all" placeholder="Password" />
+                </div>
+            </div>
+
+            <div>
+                <button type="submit" class="group relative w-full flex justify-center py-4 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-colors shadow-lg">
+                    Sign in
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/login.js"></script>
+` }) %>
